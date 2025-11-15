@@ -1,0 +1,939 @@
+body {
+    font-family: Arial, sans-serif;
+    /* background-color is now handled in the dark/light mode section */
+    background-color: #f4f4f9;
+    padding: 20px;
+    color: #333;
+    /* Transition sẽ được xử lý bởi CSS của menu 
+      nên chúng ta có thể xóa nó khỏi đây nếu muốn.
+    */
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #0056b3;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* =================================== */
+/* NEW MENU STYLES                     */
+/* =================================== */
+#main-menu {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+    border: 1px solid #e0e0e0;
+}
+
+#main-menu h2 {
+    margin-bottom: 30px;
+    color: #0056b3;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.category-btn {
+    padding: 20px;
+    font-size: 1.2em;
+    font-weight: bold;
+    border: 2px solid #007bff;
+    background-color: #e6f0ff;
+    color: #0056b3;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.category-btn:hover {
+    background-color: #007bff;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+/* Kiểu cho khu vực quiz */
+.unit-section {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px 30px 30px 30px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+    border: 1px solid #e0e0e0;
+    transition: background-color 0.3s ease, border-color 0.3s ease; /* Thêm transition */
+}
+
+.hidden {
+    display: none !important;
+}
+
+#back-to-menu-btn {
+    background: none;
+    border: 1px solid #ccc;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    margin-bottom: 20px;
+    transition: all 0.2s ease;
+}
+
+
+/* ... (toàn bộ CSS quiz gốc của bạn không đổi) ... */
+
+.quiz-container {
+    background: #fafafa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 24px;
+    min-height: 400px; /* Đảm bảo chiều cao ổn định */
+    transition: background-color 0.3s ease, border-color 0.3s ease; /* Thêm transition */
+}
+
+.quiz-question {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #007bff;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap; 
+}
+.quiz-question button {
+    font-size: 0.6em; 
+    padding: 6px 10px;
+    margin-left: 10px; 
+    cursor: pointer; 
+    border: 1px solid #ccc;
+    background-color: #f0f0f0;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+.quiz-question button:hover {
+    background-color: #e0e0e0;
+}
+.quiz-ipa {
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 25px;
+}
+.quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.quiz-options button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1em;
+    text-align: left;
+    background-color: #fff;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.quiz-options button:hover:not(:disabled) {
+    background-color: #e6f0ff;
+    border-color: #007bff;
+}
+.quiz-options button:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+.quiz-options button.correct {
+    background-color: #28a745;
+    border-color: #218838;
+    color: white;
+    font-weight: bold;
+}
+.quiz-options button.incorrect {
+    background-color: #dc3545;
+    border-color: #c82333;
+    color: white;
+}
+.quiz-options button.hidden {
+    visibility: hidden;
+}
+.quiz-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    transition: border-color 0.3s ease; /* Thêm transition */
+}
+.quiz-status {
+    font-size: 0.9em;
+    color: #777;
+    font-weight: bold;
+}
+.quiz-controls button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.btn-reset {
+    background-color: #ffc107;
+    color: #212529;
+    margin-right: 10px;
+}
+.btn-reset:hover {
+    background-color: #e0a800;
+}
+.btn-5050 {
+    background-color: #ffc107;
+    color: #333;
+}
+.btn-5050:hover {
+    background-color: #e0a800;
+}
+.btn-5050:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+.btn-next {
+    background-color: #007bff;
+    color: white;
+}
+.btn-next:hover {
+    background-color: #0056b3;
+}
+.btn-next.hidden {
+    display: none;
+}
+.quiz-feedback {
+    margin-top: 15px;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-align: center;
+    height: 25px; 
+}
+.quiz-feedback.correct {
+    color: #28a745;
+}
+.quiz-feedback.incorrect {
+    color: #dc3545;
+}
+
+
+/* =================================== */
+/* PHẦN CSS CỦA MENU (TỪ meun.txt)   */
+/* =================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Sửa đổi 'body' gốc và hợp nhất các thuộc tính
+  Chúng ta sẽ dùng 'body' gốc của bạn,
+  nhưng thêm transition từ meun.txt
+*/
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9; /* Màu light-mode gốc */
+    padding: 20px;
+    color: #333;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Thêm 'color' transition */
+}
+
+/* Không cần body.light-mode vì nó đã là mặc định */
+/* body.light-mode { } */
+
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #e0e0e0; /* Thêm màu chữ cho dark mode */
+}
+
+.menu-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.menu-button {
+    width: 50px;
+    height: 50px;
+    background-color: #667eea;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.menu-button:hover {
+    transform: scale(1.05);
+}
+
+body.dark-mode .menu-button {
+    background-color: #4a5568;
+}
+
+.menu-button span {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.menu-button.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(8px);
+}
+
+.menu-button.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-button.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-8px);
+}
+
+.menu-panel {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+body.dark-mode .menu-panel {
+    background: #2d2d2d;
+}
+
+.menu-panel.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.menu-label {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+body.dark-mode .menu-label {
+    color: #e0e0e0;
+}
+
+.toggle-btn {
+    position: relative;
+    width: 80px;
+    height: 40px;
+    background-color: #ccc;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-btn::before {
+    content: '';
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background-color: white;
+    border-radius: 50%;
+    top: 4px;
+    left: 4px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .toggle-btn {
+    background-color: #4a5568;
+}
+
+body.dark-mode .toggle-btn::before {
+    transform: translateX(40px);
+    background-color: #ffd700;
+}
+
+
+/* =================================== */
+/* PHẦN CSS MỚI: DARK MODE OVERRIDES   */
+/* =================================== */
+
+body.dark-mode header {
+    color: #667eea;
+}
+
+body.dark-mode .unit-section {
+    background-color: #2d2d2d;
+    border-color: #4a4a4a;
+}
+
+body.dark-mode .unit-section > h2 {
+    border-bottom-color: #667eea;
+    color: #667eea;
+}
+
+body.dark-mode .quiz-container {
+    background: #252525;
+    border-color: #444;
+}
+
+body.dark-mode .quiz-question {
+    color: #667eea;
+}
+
+body.dark-mode .quiz-question button {
+    background-color: #4a5568;
+    border-color: #777;
+    color: #f0f0f0;
+}
+body.dark-mode .quiz-question button:hover {
+    background-color: #5a6578;
+}
+
+body.dark-mode .quiz-ipa {
+    color: #aaa;
+}
+
+body.dark-mode .quiz-options button {
+    background-color: #4a5568;
+    border-color: #777;
+    color: #f0f0f0;
+}
+
+body.dark-mode .quiz-options button:hover:not(:disabled) {
+    background-color: #5a6578;
+    border-color: #667eea;
+}
+body.dark-mode #main-menu {
+    background-color: #2d2d2d;
+    border-color: #4a4a4a;
+}
+body.dark-mode .category-btn { background-color: #4a5568; border-color: #667eea; color: #e0e0e0; }
+body.dark-mode .category-btn:hover { background-color: #667eea; color: #1a1a1a; }
+
+/* Các nút correct/incorrect đã có màu chữ trắng nên không cần sửa */
+
+body.dark-mode .quiz-controls {
+    border-top-color: #444;
+}
+
+body.dark-mode .quiz-status {
+    color: #bbb;
+}
+body.dark-mode #back-to-menu-btn {
+    background-color: #4a5568;
+    border-color: #777;
+    color: #f0f0f0;
+}
+body.dark-mode .btn-reset {
+    background-color: #4a5568;
+    border-color: #777;
+    color: #f0f0f0;
+}
+
+body.dark-mode .btn-5050 {
+    color: #1a1a1a; /* Đổi màu chữ vàng cho dễ đọc */
+}
+
+body.dark-mode .quiz-feedback.correct {
+    color: #38c172; /* Lighter green */
+}
+
+body.dark-mode .quiz-feedback.incorrect {
+    color: #e3342f; /* Lighter red */
+}
+.quiz-score {
+    text-align: center;
+    font-size: 1.3em;
+    font-weight: bold;
+    margin: 20px 0 25px 0;
+}
+.quiz-score .correct-score {
+    color: #28a745;
+    margin-right: 15px; /* Tạo khoảng cách */
+}
+.quiz-score .incorrect-score {
+    color: #dc3545;
+}
+
+/* Dark mode overrides for score */
+body.dark-mode .quiz-score .correct-score {
+    color: #38c172;
+}
+body.dark-mode .quiz-score .incorrect-score {
+    color: #e3342f;
+}
+/* =================================== */
+/* SỬA LỖI MÀU NÚT TRONG DARK MODE   */
+/* =================================== */
+
+body.dark-mode .quiz-options button.correct {
+    background-color: #28a745;
+    border-color: #218838;
+    color: white;
+}
+
+body.dark-mode .quiz-options button.incorrect {
+    background-color: #dc3545;
+    border-color: #c82333;
+    color: white;
+}
+/* ... (toàn bộ CSS quiz gốc của bạn không đổi) ... */
+
+/* =================================== */
+/* CSS THÊM CHO THƯ VIỆN               */
+/* =================================== */
+#main-menu hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 40px 0;
+}
+
+body.dark-mode #main-menu hr {
+    border-top-color: #4a4a4a;
+}
+
+#create-library-btn {
+    background-color: #28a745;
+    color: white;
+    border-color: #218838;
+    font-weight: bold;
+}
+
+#create-library-btn:hover {
+    background-color: #218838;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+body.dark-mode #create-library-btn {
+    background-color: #38c172;
+    border-color: #2f9e5f;
+    color: #1a1a1a;
+}
+
+body.dark-mode #create-library-btn:hover {
+    background-color: #2f9e5f;
+    color: #ffffff;
+}
+
+/* Thêm h2 cho tiêu đề quiz tùy chỉnh */
+.unit-section h2 {
+    font-size: 1.8em;
+    color: #0056b3;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #007bff;
+}
+
+body.dark-mode .unit-section h2 {
+    color: #667eea;
+    border-bottom-color: #667eea;
+}
+/* ... (toàn bộ CSS cũ của bạn không đổi) ... */
+
+/* =================================== */
+/* CUSTOM MODAL STYLES (MỚI)         */
+/* =================================== */
+.custom-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    
+    /* === SỬA LỖI: TĂNG z-index LÊN CAO NHẤT === */
+    z-index: 4000; 
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.2s ease-in-out;
+}
+.custom-modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.custom-modal-box {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 450px;
+    text-align: left;
+    transform: scale(1);
+    transition: transform 0.2s ease-in-out;
+}
+.custom-modal-overlay.hidden .custom-modal-box {
+    transform: scale(0.9);
+}
+
+#custom-modal-message {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    white-space: pre-wrap; /* Cho phép xuống dòng */
+}
+
+/* === CSS MỚI CHO RADIO BUTTON === */
+.custom-modal-radios {
+    margin-bottom: 25px;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.custom-modal-radios .radio-option {
+    display: block;
+    padding: 12px 10px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.custom-modal-radios .radio-option:hover {
+    background-color: #f4f4f9;
+}
+
+.custom-modal-radios .radio-option input {
+    margin-right: 12px;
+    cursor: pointer;
+    /* Làm cho radio button lớn hơn một chút */
+    transform: scale(1.1); 
+}
+
+.custom-modal-radios .radio-option label {
+    cursor: pointer;
+    font-weight: bold;
+    color: #333;
+}
+/* === KẾT THÚC CSS MỚI === */
+
+#custom-modal-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1em;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-sizing: border-box; /* Thêm để padding không làm hỏng layout */
+}
+#custom-modal-input.hidden {
+    display: none;
+}
+
+#custom-modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+#custom-modal-buttons button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#custom-modal-btn-cancel {
+    background-color: #f0f0f0;
+    color: #555;
+    border: 1px solid #ddd;
+}
+#custom-modal-btn-cancel:hover {
+    background-color: #e0e0e0;
+}
+
+#custom-modal-btn-ok {
+    background-color: #007bff;
+    color: white;
+}
+#custom-modal-btn-ok:hover {
+    background-color: #0056b3;
+}
+#custom-modal-btn-cancel.hidden {
+    display: none;
+}
+
+
+/* Dark Mode */
+body.dark-mode .custom-modal-box {
+    background: #2d2d2d;
+}
+body.dark-mode #custom-modal-message {
+    color: #e0e0e0;
+}
+body.dark-mode #custom-modal-input {
+    background-color: #4a5568;
+    border-color: #777;
+    color: #f0f0f0;
+}
+
+/* === DARK MODE MỚI CHO RADIO === */
+body.dark-mode .custom-modal-radios {
+    border-color: #4a4a4a;
+}
+body.dark-mode .custom-modal-radios .radio-option:hover {
+    background-color: #4a5568;
+}
+body.dark-mode .custom-modal-radios .radio-option label {
+    color: #e0e0e0;
+}
+/* === KẾT THÚC DARK MODE MỚI === */
+
+body.dark-mode #custom-modal-btn-cancel {
+    background-color: #4a5568;
+    border-color: #777;
+    color: #f0f0f0;
+}
+body.dark-mode #custom-modal-btn-cancel:hover {
+    background-color: #5a6578;
+}
+body.dark-mode #custom-modal-btn-ok {
+    background-color: #667eea;
+    color: #1a1a1a;
+}
+body.dark-mode #custom-modal-btn-ok:hover {
+    background-color: #5a65c8;
+}
+
+/* =================================== */
+/* CSS THÊM CHO NÚT QUẢN LÝ            */
+/* =================================== */
+
+/* Bọc 2 nút lại để dễ chia cột */
+.library-controls {
+    grid-template-columns: 1fr 1fr; /* Chia 2 cột bằng nhau */
+}
+
+#manage-library-btn {
+    background-color: #ffc107;
+    color: #212529;
+    border-color: #e0a800;
+    font-weight: bold;
+}
+
+#manage-library-btn:hover {
+    background-color: #e0a800;
+    color: #212529;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+body.dark-mode #manage-library-btn {
+    background-color: #ffc107;
+    border-color: #e0a800;
+    color: #1a1a1a;
+}
+body.dark-mode #manage-library-btn:hover {
+    background-color: #e0a800;
+}
+
+
+/* =================================== */
+/* CSS BẢNG QUẢN LÝ (MỚI)           */
+/* =================================== */
+.manager-panel-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    
+    /* === z-index CƠ SỞ (THẤP HƠN ALERT) === */
+    z-index: 3000; 
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.2s ease-in-out;
+}
+.manager-panel-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.manager-panel-box {
+    background: #f9f9f9;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    transform: scale(1);
+    transition: transform 0.2s ease-in-out;
+}
+.manager-panel-overlay.hidden .manager-panel-box {
+    transform: scale(0.9);
+}
+
+.manager-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+.manager-panel-header h2 {
+    margin: 0;
+    color: #0056b3;
+}
+
+.manager-panel-list {
+    overflow-y: auto;
+    padding-right: 10px; /* Thêm khoảng đệm cho thanh cuộn */
+}
+
+.manager-panel-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.manager-panel-item-name {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+}
+
+.manager-panel-item-actions button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-left: 10px;
+}
+
+.btn-view-lib {
+    background-color: #007bff;
+    color: white;
+}
+.btn-view-lib:hover {
+    background-color: #0056b3;
+}
+
+.btn-delete-lib {
+    background-color: #dc3545;
+    color: white;
+}
+.btn-delete-lib:hover {
+    background-color: #c82333;
+}
+
+.close-btn {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #888;
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+}
+.close-btn:hover {
+    color: #000;
+}
+
+/* Dark Mode cho Bảng Quản lý */
+body.dark-mode .manager-panel-box {
+    background: #2d2d2d;
+}
+body.dark-mode .manager-panel-header {
+    border-bottom-color: #4a4a4a;
+}
+body.dark-mode .manager-panel-header h2 {
+    color: #667eea;
+}
+body.dark-mode .manager-panel-item {
+    background: #252525;
+    border-color: #444;
+}
+body.dark-mode .manager-panel-item-name {
+    color: #e0e0e0;
+}
+body.dark-mode .close-btn {
+    color: #aaa;
+}
+body.dark-mode .close-btn:hover {
+    color: #fff;
+}
+/* ... (sau khối body.dark-mode .toggle-btn::before) ... */
+
+/* === CSS MỚI CHO MENU GIỌNG ĐỌC === */
+.menu-divider {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 15px 0;
+}
+
+.voice-select-menu {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 5px; /* Thêm một chút khoảng cách */
+}
+
+body.dark-mode .menu-divider {
+    border-top-color: #4a4a4a;
+}
+
+body.dark-mode .voice-select-menu {
+    background-color: #4a5568;
+    border-color: #777;
+    color: #f0f0f0;
+}
